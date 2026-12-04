@@ -1,26 +1,21 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Seven8 color palette */
+  --color-palco: #100f0d;
+  --color-piso: #1a1815;
+  --color-chrome: #1f1d19;
+  --color-eleva: #252622;
+  --color-eleva2: #393a36;
+  --color-ink: #f5f2ec;
+  --color-ink2: #a9a398;
+  --color-ink3: #6f6a61;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-palco);
+  color: var(--color-ink);
 }
