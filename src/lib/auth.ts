@@ -28,3 +28,16 @@ export async function clearAuthCookies() {
   jar.delete(ACCESS)
   jar.delete(REFRESH)
 }
+
+export async function getCurrentUser(): Promise<{ id: string; email: string } | null> {
+  const token = await getAccessToken()
+  if (!token) return null
+  try {
+    const payload = token.split('.')[1]
+    if (!payload) return null
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString())
+    return { id: decoded.sub as string, email: decoded.email as string }
+  } catch {
+    return null
+  }
+}

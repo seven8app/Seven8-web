@@ -1,7 +1,14 @@
-export default function BibliotecaPage() {
+import { apiFetch } from '@/lib/api'
+import { BibliotecaCliente } from './_components/biblioteca-cliente'
+import type { Coreografia } from '@/types/coreografia'
+
+export default async function BibliotecaPage() {
+  const res = await apiFetch('/coreografias')
+  const coreografias: Coreografia[] = res.ok ? await res.json() : []
+
   return (
-    <div className="min-h-screen bg-palco flex items-center justify-center">
-      <p className="text-ink2">Fase 2 — Biblioteca</p>
-    </div>
+    <main className="max-w-5xl mx-auto px-4 py-8">
+      <BibliotecaCliente coreografias={coreografias} />
+    </main>
   )
 }
