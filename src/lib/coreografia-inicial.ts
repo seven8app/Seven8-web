@@ -1,5 +1,6 @@
 import { randomUUID } from 'crypto'
 import type { TipoPalco } from '@/types/coreografia'
+import { gerarLugaresIniciais } from './core/tipos'
 
 const DIMENSOES: Record<TipoPalco, { larguraM: number; profundidadeM: number }> = {
   italiano: { larguraM: 12, profundidadeM: 10 },
@@ -45,7 +46,14 @@ export function gerarCoreografiaInicial(params: {
     },
     musica: null,
     elenco,
-    formacoes: [],
+    formacoes: [
+      {
+        id: randomUUID(),
+        ms: 0,
+        lugares: gerarLugaresIniciais(quantidade),
+        gerador: { tipo: 'mao' as const },
+      },
+    ],
     criadaMs: agora,
     mexidaMs: agora,
   }

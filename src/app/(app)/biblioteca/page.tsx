@@ -1,3 +1,5 @@
+export const instant = false
+
 import { apiFetch } from '@/lib/api'
 import { BibliotecaCliente } from './_components/biblioteca-cliente'
 import type { Coreografia } from '@/types/coreografia'

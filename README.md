@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Seven8 Web
 
-## Getting Started
+Frontend web da plataforma **Seven8** — app de coreografia para professoras de dança.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Equipe
+
+| Papel | Nome |
+|---|---|
+| Desenvolvimento | João Paulo Pugialli da Silva Souza |
+
+---
+
+## Sobre o projeto
+
+Interface web da plataforma Seven8. Permite que professoras criem conta, montem coreografias com formações e trajetórias no editor visual de palco, sincronizem a reprodução com música e compartilhem um link público para que alunas vejam sua posição em cada formação.
+
+---
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Estilização | Tailwind CSS 4 |
+| Linguagem | TypeScript 5 |
+| Canvas | HTML5 Canvas 2D (sem biblioteca) |
+| Package manager | pnpm |
+
+---
+
+## Requisitos
+
+- Node.js 22+
+- pnpm
+
+---
+
+## Variáveis de ambiente
+
+Crie um arquivo `.env.local` na raiz (veja `.env.example` para o template):
+
+```env
+# URL base da API (Seven8 API)
+API_URL=https://seven8-api.vercel.app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Instalação e uso
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Instalar dependências
+pnpm install
 
-## Learn More
+# Rodar em desenvolvimento (porta 5678)
+pnpm dev
 
-To learn more about Next.js, take a look at the following resources:
+# Build de produção
+pnpm build
+pnpm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rotas
 
-## Deploy on Vercel
+| Rota | Autenticação | Descrição |
+|---|---|---|
+| `/entrar` | — | Login |
+| `/cadastro` | — | Cadastro |
+| `/biblioteca` | Sim | Lista de coreografias da professora |
+| `/palco/:id` | Sim | Editor visual de coreografia |
+| `/c/:linkId` | Não | Vista pública da coreografia para alunas |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Versionamento
+
+Este projeto segue o padrão **Semantic Versioning (semver)**: `MAJOR.MINOR.PATCH`
+
+- **MAJOR** — mudanças que quebram compatibilidade
+- **MINOR** — novas funcionalidades sem quebrar o que existe
+- **PATCH** — correções de bugs e ajustes menores
+
+> Para o histórico completo de alterações, consulte o [CHANGELOG.md](./CHANGELOG.md).

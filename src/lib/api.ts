@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { clearAuthCookies, getAccessToken, getRefreshToken, setAuthCookies } from './auth'
+import { getAccessToken, getRefreshToken } from './auth'
 
 const BASE = process.env.API_URL ?? 'https://seven8-api.vercel.app'
 
@@ -14,9 +14,8 @@ async function tryRefresh(): Promise<string | null> {
   })
 
   if (!res.ok) return null
-
   const { accessToken } = await res.json()
-  await setAuthCookies(accessToken, refreshToken)
+  // Não seta cookie aqui — proxy.ts cuida do refresh proativo antes do render
   return accessToken
 }
 
@@ -37,10 +36,7 @@ export async function apiFetch(path: string, init: RequestInit = {}) {
 
   if (res.status === 401) {
     token = await tryRefresh()
-    if (!token) {
-      await clearAuthCookies()
-      redirect('/entrar')
-    }
+    if (!token) redirect('/entrar')
     res = await request(token)
   }
 
